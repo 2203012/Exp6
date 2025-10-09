@@ -1,78 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registration Form</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stylish Registration Form</title>
   <style>
+    /* Reset some default styles */
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f6f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #71b7e6, #9b59b6);
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      padding: 20px;
+      margin: 0;
     }
+
     .container {
-      background: #fff;
-      padding: 20px 30px;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      width: 350px;
+      background-color: white;
+      border-radius: 15px;
+      padding: 40px 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 400px;
+      animation: fadeIn 1s ease forwards;
     }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
     h2 {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 25px;
+      color: #333;
+      letter-spacing: 1px;
     }
+
     label {
-      font-weight: bold;
       display: block;
-      margin-top: 10px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #555;
     }
-    input[type="text"], input[type="email"], input[type="password"], input[type="number"] {
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"] {
       width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
+      padding: 12px 14px;
+      border: 1.8px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
     }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="number"]:focus {
+      border-color: #7b52ff;
+      outline: none;
+      box-shadow: 0 0 8px #7b52ff66;
+    }
+
     button {
       width: 100%;
-      padding: 10px;
-      margin-top: 15px;
-      border: none;
-      border-radius: 5px;
-      background-color: #007bff;
+      background-color: #7b52ff;
       color: white;
-      font-size: 16px;
+      border: none;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 10px;
       cursor: pointer;
+      transition: background-color 0.3s ease;
     }
+
     button:hover {
-      background-color: #0056b3;
+      background-color: #5a3dcf;
+    }
+
+    .error-message {
+      color: #ff4c4c;
+      font-size: 14px;
+      margin-top: -14px;
+      margin-bottom: 14px;
+      display: none;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h2>Registration Form</h2>
-    <form action="#" method="post">
-      <label for="fullname">Full Name:</label>
-      <input type="text" id="fullname" name="fullname" required>
+    <h2>Create Account</h2>
+    <form id="registrationForm" novalidate>
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" required placeholder="Your full name" />
 
-      <label for="email">Email:</label>
-      <input type="email" id="email" name="email" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required placeholder="example@email.com" />
 
-      <label for="age">Age:</label>
-      <input type="number" id="age" name="age" required>
+      <label for="age">Age</label>
+      <input type="number" id="age" name="age" min="1" max="120" required placeholder="Your age" />
 
-      <label for="password">Password:</label>
-      <input type="password" id="password" name="password" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" minlength="6" required placeholder="At least 6 characters" />
 
-      <label for="confirm">Confirm Password:</label>
-      <input type="password" id="confirm" name="confirm" required>
+      <label for="confirm">Confirm Password</label>
+      <input type="password" id="confirm" name="confirm" required placeholder="Re-enter password" />
+      <div class="error-message" id="errorMsg">Passwords do not match</div>
 
       <button type="submit">Register</button>
     </form>
   </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const password = document.getElementById('password');
+    const confirm = document.getElementById('confirm');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', function (e) {
+      errorMsg.style.display = 'none'; // reset error
+
+      if (password.value !== confirm.value) {
+        e.preventDefault();
+        errorMsg.style.display = 'block';
+        confirm.focus();
+      }
+    });
+  </script>
 </body>
 </html>
